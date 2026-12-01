@@ -1,17 +1,15 @@
-// Site-specific styles layered on top of Hydejack.
-// -------------------------------------------------------------------------
-
-.dl-table {
-  a {
-    @supports ((text-decoration-thickness: initial) and (text-underline-offset: initial)) {
-      text-underline-offset: .8rem;
-    }
-    @supports not ((text-decoration-thickness: initial) and (text-underline-offset: initial)) {
-      padding-bottom: .45rem;
-    }
+// Production loads this after Hydejack's deferred theme stylesheet.
+// Keep the closed mobile drawer flush with the viewport edge.
+@media screen and (max-width: 63.99em) {
+  hy-drawer {
+    --hy-drawer-peek-width: 0px;
   }
 
-  .btn, .gumroad-button {
-    margin: 1rem 0;
+  body::before {
+    display: none;
+  }
+
+  hy-drawer:not([opened]) {
+    --hy-drawer-box-shadow: none;
   }
 }
