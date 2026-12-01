@@ -1,7 +1,9 @@
 // Production loads this after Hydejack's deferred theme stylesheet.
 // Keep the closed mobile drawer flush with the viewport edge.
 @media screen and (max-width: 63.99em) {
-  hy-drawer {
+  // `html` raises specificity so this beats the theme's `.5rem` peek
+  // whichever stylesheet loads last.
+  html hy-drawer {
     --hy-drawer-peek-width: 0px;
   }
 
@@ -9,7 +11,7 @@
     display: none;
   }
 
-  hy-drawer:not([opened]) {
+  html hy-drawer:not([opened]) {
     --hy-drawer-box-shadow: none;
   }
 }

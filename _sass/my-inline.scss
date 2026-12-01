@@ -180,7 +180,7 @@
 // (there the sidebar is always visible).
 
 @media screen and (max-width: 63.99em) {
-  hy-drawer {
+  html hy-drawer {
     --hy-drawer-peek-width: 0px;
   }
 
@@ -190,7 +190,7 @@
   }
 
   // The drawer's shadow would still leave a faint line there while closed.
-  hy-drawer:not([opened]) {
+  html hy-drawer:not([opened]) {
     --hy-drawer-box-shadow: none;
   }
 }
