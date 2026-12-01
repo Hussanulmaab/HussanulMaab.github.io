@@ -3,93 +3,37 @@
   page, so it must exist, but it can be empty.
 -->
 
-<!-- Expand button: opens a full-screen view of the sidebar background. -->
-<button id="_cover_btn" class="cover-btn" type="button"
-        aria-label="Expand background" aria-expanded="false">
-  <span class="cover-btn-arrow" aria-hidden="true">&rsaquo;</span>
-</button>
-
+<!-- Swipe hint: a small cue above the portrait showing that the sidebar can
+     be swiped open and closed. Clicking it opens/closes the sidebar the same
+     way a swipe does (Hydejack's own drawer animation). -->
 <script>
 (function () {
-  var btn = document.getElementById('_cover_btn');
-  if (!btn) return;
+  var drawer = document.getElementById('_drawer');
+  var sticky = document.querySelector('#_sidebar .sidebar-sticky');
+  if (!drawer || !sticky) return;
 
-  var overlay = null;
+  var hint = document.createElement('button');
+  hint.type = 'button';
+  hint.className = 'swipe-hint';
+  hint.innerHTML =
+    '<svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.6" ' +
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<g class="swipe-hint-arrow"><path d="M2 8h18"/><path d="M15 3l5 5-5 5"/></g></svg>' +
+    '<span class="swipe-hint-label">Swipe</span>';
+  sticky.insertBefore(hint, sticky.firstChild);
 
-  // Sit the button on the sidebar's right edge, whatever width it is at this
-  // breakpoint (21rem normally, a percentage on very wide screens).
-  //
-  // Measure #_drawer, NOT .sidebar: hy-drawer applies a translate to .sidebar,
-  // so its bounding rect reports a right edge far off to the right. The drawer
-  // itself is untransformed and its right edge is the true visible edge.
-  function place() {
-    var anchor = document.getElementById('_drawer') ||
-                 document.querySelector('.sidebar');
-    if (!anchor) return;
-    var right = anchor.getBoundingClientRect().right;
-    if (right > 0) btn.style.left = Math.round(right) + 'px';
+  function update(opened) {
+    hint.classList.toggle('is-open', !!opened);
+    hint.setAttribute('aria-label', opened ? 'Collapse sidebar' : 'Expand sidebar');
   }
 
-  function build() {
-    overlay = document.createElement('div');
-    overlay.className = 'cover-overlay';
+  update(drawer.opened);
+  drawer.addEventListener('hy-drawer-transitioned', function (e) { update(e.detail); });
 
-    var bg = document.querySelector('.sidebar-bg');
-    var pane = document.createElement('div');
-    pane.className = 'cover-overlay-bg';
-    if (bg) pane.style.backgroundImage = getComputedStyle(bg).backgroundImage;
-    overlay.appendChild(pane);
-
-    // Clone the real sidebar contents so name, tagline, nav and social links
-    // stay in sync with the site. No duplicated markup to maintain.
-    var sticky = document.querySelector('.sidebar-sticky');
-    if (sticky) {
-      var clone = sticky.cloneNode(true);
-      clone.removeAttribute('id');
-      clone.className = 'cover-overlay-content';
-      overlay.appendChild(clone);
-    }
-
-    overlay.addEventListener('click', function (e) {
-      if (e.target === overlay || e.target === pane) close();
-    });
-
-    document.body.appendChild(overlay);
-  }
-
-  function open()  {
-    if (!overlay) {
-      build();
-      // Force a layout pass so the browser has a starting position to
-      // animate from; without this the first open jumps with no transition.
-      overlay.getBoundingClientRect();
-    }
-    requestAnimationFrame(function () {
-      document.body.classList.add('cover-open');
-      btn.setAttribute('aria-expanded', 'true');
-    });
-  }
-
-  function close() {
-    document.body.classList.remove('cover-open');
-    btn.setAttribute('aria-expanded', 'false');
-  }
-
-  btn.addEventListener('click', function () {
-    document.body.classList.contains('cover-open') ? close() : open();
+  hint.addEventListener('click', function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    if (typeof drawer.toggle === 'function') drawer.toggle();
   });
-
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') close();
-  });
-
-  addEventListener('resize', place);
-  addEventListener('load', place);
-
-  // The drawer sets its own width after it initialises, so measure again
-  // shortly after first paint rather than trusting the first reading.
-  place();
-  setTimeout(place, 300);
-  setTimeout(place, 1000);
 })();
 </script>

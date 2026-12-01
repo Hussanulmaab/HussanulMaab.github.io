@@ -50,7 +50,7 @@ permalink: /blog/:year-:month-:day-:title/
 theme: jekyll-theme-hydejack
 
 # Look
-logo: /assets/img/profile_blog.jpeg
+logo: /assets/img/blog_pp.jpeg
 accent_image: /assets/img/library_background_blog.jpg
 accent_color: rgb(154,106,18)
 theme_color: rgb(25,55,71)
