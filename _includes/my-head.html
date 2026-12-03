@@ -3,3 +3,61 @@
   must exist, but it can be empty. Anything you add here (a verification tag,
   an analytics snippet, a font link) goes below.
 -->
+
+<!--
+  MathJax: stop maths being drawn twice.
+  MathJax typesets the page by itself when it starts, and Hydejack also calls
+  MathJax.typesetPromise() on page load. When the two run at the same time,
+  every formula is rendered twice ("p(shape)p(shape)"). This puts the calls in
+  a queue, so the second one waits for the first and then has nothing to do.
+  MathJax may or may not have loaded by the time this runs, so all three
+  cases are handled.
+-->
+<script>
+  (function () {
+    function queued(typeset) {
+      var queue = Promise.resolve();
+      return function (elements) {
+        queue = queue.catch(function () {}).then(function () { return typeset(elements); });
+        return queue;
+      };
+    }
+    var mj = window.MathJax;
+    if (!mj) {
+      // MathJax not loaded yet: give it a config that installs the queue.
+      window.MathJax = {
+        startup: {
+          ready: function () {
+            MathJax.startup.defaultReady();
+            MathJax.typesetPromise = queued(MathJax.typesetPromise);
+          }
+        },
+        // In case Hydejack asks before MathJax has loaded: wait for it.
+        typesetPromise: function (elements) {
+          return new Promise(function (resolve) {
+            (function wait() {
+              var m = window.MathJax;
+              if (m && m.version && m.startup && m.startup.promise) {
+                m.startup.promise.then(function () { return m.typesetPromise(elements); }).then(resolve, resolve);
+              } else {
+                setTimeout(wait, 50);
+              }
+            })();
+          });
+        }
+      };
+    } else if (mj.typesetPromise) {
+      // MathJax already started: wrap its function now.
+      mj.typesetPromise = queued(mj.typesetPromise);
+    } else {
+      // MathJax loaded but not started: wrap the function the moment it is set.
+      var current;
+      Object.defineProperty(mj, 'typesetPromise', {
+        configurable: true,
+        enumerable: true,
+        get: function () { return current; },
+        set: function (fn) { current = queued(fn); }
+      });
+    }
+  })();
+</script>

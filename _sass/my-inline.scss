@@ -194,3 +194,214 @@
     --hy-drawer-box-shadow: none;
   }
 }
+
+// --- Blog post components ---------------------------------------------------
+// Boxes, bars and small figures used inside posts (first used by
+// "Probabilistic Inference through Babies"). Colours match the LaTeX version.
+// Every class is opt-in, so pages that don't use them are unaffected.
+
+$pp-ink: #263238;
+$pp-blossom: #d45078;
+$pp-buttercup: #378052;
+$pp-bubbles: #387fbb;
+$pp-softgray: #f5f6f7;
+$pp-prior: #b57926;
+$pp-posterior: #8655b5;
+
+// Text and fill colours
+.c-blossom { color: $pp-blossom; }
+.c-buttercup, .c-likelihood { color: $pp-buttercup; }
+.c-bubbles, .c-evidence { color: $pp-bubbles; }
+.c-prior { color: $pp-prior; }
+.c-posterior { color: $pp-posterior; }
+.bg-blossom { background: $pp-blossom; }
+.bg-buttercup { background: $pp-buttercup; }
+.bg-bubbles { background: $pp-bubbles; }
+.soft-buttercup { background: rgba($pp-buttercup, 0.2); color: $pp-buttercup !important; font-weight: 400 !important; }
+.soft-bubbles { background: rgba($pp-bubbles, 0.2); color: $pp-bubbles !important; font-weight: 400 !important; }
+
+// Numbered section headings: pink number, faint pink underline
+.content .sec-num { color: $pp-blossom; margin-right: 0.35em; }
+.content h2:has(.sec-num) {
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid rgba($pp-blossom, 0.25);
+}
+
+// Hero image with a three-colour rule under it
+.post-hero {
+  margin: 0 auto 2rem;
+  text-align: center;
+  img { width: 100%; max-width: 36rem; height: auto; border-radius: 0.25rem; }
+}
+.tri-rule {
+  display: flex; width: 9rem; height: 3px; margin: 1rem auto 0;
+  span { flex: 1; }
+}
+.tri-dots {
+  display: flex; justify-content: center; gap: 0.5rem; margin: 2.5rem 0 1rem;
+  span { width: 0.5rem; height: 0.5rem; border-radius: 50%; }
+}
+
+// Shared box look (mirrors the tcolorboxes)
+%pp-box {
+  margin: 1.5rem 0;
+  padding: 0.9rem 1.1rem;
+  border-radius: 0.25rem;
+  border: 1px solid;
+  border-left-width: 3px;
+  // Long equations scroll sideways on phones instead of spilling out;
+  // vertical overflow stays hidden so no stray scrollbar appears.
+  overflow-x: auto;
+  overflow-y: hidden;
+  > :first-child { margin-top: 0; }
+  > :last-child { margin-bottom: 0; }
+}
+.box-eq { @extend %pp-box; background: $pp-softgray; border-color: rgba(#000, 0.12); border-left-color: $pp-blossom; }
+.box-result { @extend %pp-box; background: rgba($pp-bubbles, 0.04); border-color: rgba($pp-bubbles, 0.25); border-left-color: $pp-bubbles; }
+.box-aside {
+  @extend %pp-box;
+  background: rgba($pp-posterior, 0.04); border-color: rgba($pp-posterior, 0.2); border-left-color: $pp-posterior;
+  font-style: italic;
+}
+.math-plain { overflow-x: auto; overflow-y: hidden; }
+
+.content .box-eq mjx-container[display="true"],
+.content .box-result mjx-container[display="true"],
+.content .math-plain mjx-container[display="true"] { margin: 0.5rem 0 !important; }
+
+.bayes-legend {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.1rem;
+  margin: 0.25rem 0 0; font-size: 0.85em; font-weight: 700;
+}
+
+.box-note {
+  margin: 1.5rem 0; border: 1px solid rgba($pp-prior, 0.3); border-radius: 0.25rem;
+  background: rgba($pp-prior, 0.04); overflow: hidden;
+  .box-note-title {
+    margin: 0; padding: 0.45rem 1.1rem; font-weight: 700; color: $pp-ink;
+    background: rgba($pp-prior, 0.12);
+  }
+  ul, > p:not(.box-note-title) { margin: 0.75rem 1.1rem; }
+  ul { padding-left: 1.2rem; }
+}
+
+// Coloured maths laid out with HTML (see the note at the top of the post)
+.eq-line {
+  margin: 1.25rem 0; text-align: center; line-height: 2.2;
+  .eq-nowrap { margin: 0 0.6em; }
+}
+.box-eq > .eq-line, .box-eq > .eq-grid { margin: 0.25rem 0; }
+.eq-nowrap { white-space: nowrap; }
+.eq-grid {
+  display: grid; justify-content: center; align-items: center;
+  gap: 0.55rem 0.5em; margin: 1.25rem 0;
+}
+.eq-grid--pairs { grid-template-columns: auto auto; column-gap: 1.5em; }
+.eq-grid--sum { grid-template-columns: auto auto; > :nth-child(odd) { text-align: right; } }
+.eq-grid--calc { grid-template-columns: auto auto; column-gap: 0.9em; > :nth-child(odd) { text-align: right; } }
+.eq-grid--result { grid-template-columns: auto auto auto; > :nth-child(3n+1) { text-align: right; } }
+.box-result .eq-grid { margin: 0.25rem 0; }
+
+// Bayes' theorem: a boxed fraction built from coloured pieces
+.bayes {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+  gap: 0.45em; width: fit-content; max-width: 100%; margin: 0.25rem auto 0.5rem;
+  padding: 0.4em 0.7em; border: 1px solid $pp-ink;
+  .frac { display: inline-flex; flex-direction: column; align-items: center; }
+  .frac-num { padding: 0 0.2em 0.15em; border-bottom: 1px solid $pp-ink; white-space: nowrap; }
+  .frac-den { padding-top: 0.15em; }
+}
+
+// Likelihood table
+.lik-table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+.content table.lik-table {
+  // The theme makes tables full-bleed blocks; keep this one a centred table.
+  display: table; width: auto; overflow: visible;
+  margin: 0 auto; border-collapse: collapse; font-size: 1.05em;
+  border-top: 2px solid $pp-ink; border-bottom: 2px solid $pp-ink;
+  th, td { padding: 0.55rem 1.6rem; text-align: center; border: 0; }
+  thead th { font-size: 1.35em; border-bottom: 1px solid rgba($pp-ink, 0.4); }
+  tbody th { text-align: left; font-weight: 700; }
+  .hi-buttercup { background: rgba($pp-buttercup, 0.15); color: $pp-buttercup; font-weight: 700; }
+  .hi-bubbles { background: rgba($pp-bubbles, 0.15); color: $pp-bubbles; font-weight: 700; }
+}
+
+// Bars (likelihood rows, prior/posterior splits)
+.seg {
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; white-space: nowrap;
+  color: #fff; font-weight: 700; font-size: 0.85em;
+}
+.pbar-track, .hbar-track {
+  display: flex; height: 1.9rem; border-radius: 0.2rem; overflow: hidden;
+}
+.hbars { margin: 1.5rem 0; }
+.hbar-row {
+  display: flex; align-items: center; gap: 0.75rem; margin: 0.5rem 0;
+  .hbar-name { flex: 0 0 5.5rem; text-align: right; font-weight: 700; font-size: 0.9em; }
+  .hbar-track { flex: 1; }
+}
+.pbar, .evolution { margin: 1.5rem 0; }
+.pbar-legend {
+  display: flex; justify-content: space-between; margin-top: 0.35rem;
+  font-size: 0.85em; font-weight: 700;
+}
+.pbar-legend--top { justify-content: center; gap: 2rem; margin: 0 0 0.25rem; }
+.evolution {
+  .evo-label { margin: 1rem 0 0.35rem; font-size: 0.9em; font-weight: 700; }
+  .evo-note { margin: 0.3rem 0 0; font-size: 0.8em; }
+}
+
+// Notebook sketch
+.notebook { margin: 1.5rem auto; max-width: 30rem; svg { width: 100%; height: auto; display: block; } }
+
+// Five "s" tiles
+.s-tiles {
+  display: flex; justify-content: center; gap: 0.6rem; margin: 1.5rem 0; flex-wrap: wrap;
+  span {
+    display: flex; align-items: center; justify-content: center;
+    width: 3.2rem; height: 3.2rem; border-radius: 0.25rem;
+    background: rgba($pp-blossom, 0.06); border: 1px solid rgba($pp-blossom, 0.3);
+    color: #b30000; font-size: 2rem; font-style: italic; font-family: Georgia, serif;
+  }
+}
+
+// Big verdict numbers under the final result
+.verdict {
+  display: flex; justify-content: space-around; gap: 1rem;
+  margin-top: 0.75rem; padding-top: 0.9rem; border-top: 1px solid rgba($pp-bubbles, 0.25);
+  text-align: center;
+  strong { display: block; font-size: 2rem; line-height: 1.2; }
+  span { font-weight: 700; font-size: 0.9em; }
+}
+
+// Prior x Likelihood -> Posterior
+.flow {
+  display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+  margin: 2rem 0; flex-wrap: nowrap;
+  .flow-box {
+    flex: 0 1 8rem; padding: 0.6rem 0.4rem; text-align: center; font-weight: 700;
+    border: 1px solid; border-radius: 0.2rem; font-size: 0.95em; min-width: 0;
+  }
+  .flow-prior { color: $pp-prior; border-color: rgba($pp-prior, 0.4); background: rgba($pp-prior, 0.08); }
+  .flow-likelihood { color: $pp-buttercup; border-color: rgba($pp-buttercup, 0.4); background: rgba($pp-buttercup, 0.08); }
+  .flow-posterior { color: $pp-posterior; border-color: rgba($pp-posterior, 0.4); background: rgba($pp-posterior, 0.08); }
+  .flow-op { font-size: 1.3em; }
+  .flow-arrow {
+    display: flex; flex-direction: column; align-items: center; line-height: 1;
+    color: rgba(#000, 0.5); font-size: 1.5em;
+    small { font-size: 0.45em; margin-bottom: 0.1rem; }
+  }
+}
+
+.pdf-link { text-align: center; font-size: 0.9em; }
+
+@media screen and (max-width: 40em) {
+  .lik-table th, .lik-table td { padding: 0.5rem 0.7rem; }
+  .bayes { font-size: 0.92em; }
+  .eq-grid, .eq-line { font-size: 0.9em; }
+  .hbar-row .hbar-name { flex-basis: 4.6rem; }
+  .flow { gap: 0.35rem; .flow-box { font-size: 0.8em; padding: 0.5rem 0.25rem; } }
+  .verdict strong { font-size: 1.6rem; }
+  .box-eq, .box-result, .box-aside { padding: 0.75rem 0.8rem; }
+}
