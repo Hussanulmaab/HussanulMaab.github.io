@@ -193,14 +193,7 @@ But wait, it was never just one shape, the whole paper is full of "s" shapes, le
 
 <div class="s-tiles" aria-hidden="true"><span>s</span><span>s</span><span>s</span><span>s</span><span>s</span></div>
 
-<div class="eq-grid eq-grid--calc">
-  <span class="c-buttercup">\(\text{Buttercup:}\)</span>
-  <span>\((0.2)^5 \times 0.7 =\) <span class="c-buttercup">\(0.000224\)</span></span>
-  <span class="c-bubbles">\(\text{Bubbles:}\)</span>
-  <span>\((0.8)^5 \times 0.3 =\) <span class="c-bubbles">\(0.098304\)</span></span>
-</div>
-
-Now normalise again, and the verdict is very brutal:
+Let’s apply Bayes’ theorem to all five shapes, step by step:
 
 <div class="box-result five-shape-derivation">
 
@@ -448,8 +441,7 @@ Now normalise again, and the verdict is very brutal:
 })();
 </script>
 
-
-So the sweet innocent never-did-anything-wrong Bubbles is almost certainly the one who did it. After just one shape, her good reputation kept some doubt alive, but a page full of "s" shapes all but exposed her..
+So the sweet innocent never-did-anything-wrong Bubbles is almost certainly the one who did it. After just one shape, her good reputation kept some doubt alive, but a page full of "s" shapes all but exposed her.
 
 <div class="evolution" role="img" aria-label="Buttercup versus Bubbles: 70/30 before the evidence, 37/63 after one shape, 0.23/99.77 after five shapes">
   <div class="pbar-legend pbar-legend--top"><span class="c-buttercup">Buttercup</span><span class="c-bubbles">Bubbles</span></div>
