@@ -3,17 +3,17 @@ layout: post
 title: Probabilistic Inference through Babies
 date: 2026-11-23
 description: >
-  Babies explain probabalistic inference.
+  Babies explain probabilistic inference.
 tags: [probability, inference, quantum error correction]
 hide_description: true
 ---
 
 <!--
-  Styles for the boxes, bars and figures on this page live in
+  Styles for the boxes, bars and figures on this paper live in
   _sass/my-inline.scss under "Blog post components".
   Coloured maths: each coloured piece is its own inline formula wrapped in a
   coloured span. MathJax colour commands are avoided on purpose: this site's
-  MathJax (3.1.2) loads an extension for them mid-page, which garbles or
+  MathJax (3.1.2) loads an extension for them mid-paper, which garbles or
   duplicates the maths.
 -->
 
@@ -22,11 +22,11 @@ hide_description: true
   <div class="tri-rule" aria-hidden="true"><span class="bg-blossom"></span><span class="bg-buttercup"></span><span class="bg-bubbles"></span></div>
 </figure>
 
-Suppose you have done time travel, and you are now a baby again (I will assume you were an intelligent one, which I believe everyone is). One day, a beautiful Sunday, you (let's call you <span class="c-blossom">Blossom</span>) are having a playdate with your 2 friends, <span class="c-buttercup">Buttercup</span> and <span class="c-bubbles">Bubbles</span> (your fellow Powerpuff Girls), and all of you are coloring on one notebook. Your friends are also the same age as you. All of you are using the same color crayon (red) to color a notebook. Suddenly you feel the urge to pee (with poo), and you are also brave enough to not tell mom and go to the bathroom to relieve yourself. When you come back you see all shapes on your page rather than colored characters. Both your friends tell that the other one did it and not them. Now being the intelligent baby you are, you somehow know that only one of them drew all these shapes (we will come back to other versions later). With all the past information now that you have of your friends, What you are going to do now is to infer which one of your friends ruined your page, hence this process is called inference. Since you are going to use probabilities to figure out who did it, this field is called **probabilistic inference**.
+Suppose you have done time travel, and you are now a baby again (I will assume you were an intelligent one, which I believe everyone is). One day, a beautiful Sunday, you (let's call you <span class="c-blossom">Blossom</span>) are having a playdate with your 2 friends, <span class="c-buttercup">Buttercup</span> and <span class="c-bubbles">Bubbles</span> (your fellow Powerpuff Girls), and all of you are coloring on one notebook. Your friends are also the same age as you. All of you are using the same color crayon (red) to color a notebook. Suddenly you feel the urge to pee (with poo), and you are also brave enough to not tell mom and go to the bathroom to relieve yourself. When you come back you see all shapes on your paper rather than colored characters. Both your friends tell that the other one did it and not them. Now being the intelligent baby you are, you somehow know that only one of them drew all these shapes (we will come back to other versions in future posts). With all the past information now that you have of your friends, What you are going to do now is to infer which one of your friends ruined your paper, hence this process is called inference. Since you are going to use probabilities to figure out who did it, this field is called **probabilistic inference**.
 
 ## <span class="sec-num">1.</span> Likelihood
 
-Now we have assumed that you were more intelligent than all of them, so you know something about their writing patterns. What you know is that <span class="c-buttercup">Buttercup</span> generally draws a shape like the letter "c", and <span class="c-bubbles">Bubbles</span> generally draws a shape like the letter "s" (they are very small, they have just learned to draw s). So now you have four pieces of information. For example, $$p(\text{“c”} \mid \text{Buttercup})$$ means the probability that the shape is a "c" given that Buttercup drew it, and $$p(\text{“s”} \mid \text{Bubbles})$$ means the probability that the shape is an "s" given that Bubbles drew it. Now we have four pieces of information below that are called **_Likelihoods_**:
+Now we have assumed that you were more intelligent than all of them, so you know something about their writing patterns. What you know is that <span class="c-buttercup">Buttercup</span> generally draws a shape like the letter "c", and <span class="c-bubbles">Bubbles</span> generally draws a shape like the letter "s" (they are very small and have only just learned to draw). Here, the $$p(\text{“c”} \mid \text{Buttercup})$$ means the probability that the shape is a "c" given that Buttercup drew it, and $$p(\text{“s”} \mid \text{Bubbles})$$ means the probability that the shape is an "s" given that Bubbles drew it. With this, we have four pieces of information below that are called **_Likelihoods_**:
 
 <div class="box-eq">
 <div class="eq-grid eq-grid--pairs">
@@ -37,7 +37,7 @@ Now we have assumed that you were more intelligent than all of them, so you know
 </div>
 </div>
 
-Now since we said generally and not always, that means even Buttercup can slip once in a blue moon and draw a different curve (nobody is perfect, not even a baby), so instead of saying she always draws "c", let us just put some numbers on how much each of them draws each shape, we can arrange all the information in a table for easier visual understanding, something like this:
+Now since we said generally and not always, that means even Buttercup can slip once in a blue moon and draw a different curve (nobody is perfect, not even a baby) so let us just put some numbers on how much each of them draws each shape, we can arrange all the information in a table for easier visual understanding, something like this:
 
 <div class="lik-table-wrap">
 <table class="lik-table">
@@ -66,11 +66,11 @@ Now since we said generally and not always, that means even Buttercup can slip o
   </div>
 </div>
 
-In vague words, this means that if buttercup draws 100 times, 80 times will be a "c". This Likelihood is basically an estimate of what a baby is going to draw if she is going to draw something.
+In simple words, this means that if Buttercup draws 100 times, on average 80 times will be a "c" and 20 times will be an "s". Once we observe a shape, its likelihood tells us how probable that observation would be under each possible culprit.
 
 ## <span class="sec-num">2.</span> Prior Probability
 
-But just knowing the handwriting is not enough to blame someone, you also know from before what kind of kids they are. Buttercup is a little tough one who breaks things just for fun, and Bubbles is a sweet innocent angel who has basically never done anything bad in her whole life. So even before looking at the page, in your heart you already feel something like this:
+Remember that our task is to find our who ruined our notebook. But just knowing the handwriting is not enough to blame someone, you also have to know from before what kind of kids they are. Buttercup is a little tough one who breaks things just for fun, and Bubbles is a sweet innocent angel who has basically never done anything bad in her whole life. So even before looking at the paper, in your heart you already feel something like this:
 
 <div class="box-eq">
 <div class="eq-line">
@@ -86,14 +86,14 @@ But just knowing the handwriting is not enough to blame someone, you also know f
   <div class="pbar-legend"><span class="c-buttercup">Buttercup</span><span class="c-bubbles">Bubbles</span></div>
 </div>
 
-This feeling you have before seeing any proof is called the **<span class="c-prior">Prior Probability</span>**, and you can already see that right now, without any evidence at all, Buttercup is your number one suspect. Now don't confuse this with likelihood. Prior tells you how likely a baby is to be the culprit before seeing the shapes, while likelihood tells you how likely you are to see a particular shape if that baby is the culprit. For example, Bubbles having an 80% likelihood of drawing an "s" does not mean she has an 80% probability of being guilty.
+This feeling you have before seeing any proof is called the **<span class="c-prior">Prior Probability</span>**, and you can already see that right now, without seeing any evidence (the paper) at all, Buttercup is your number one suspect. Now don't confuse this with likelihood. Prior tells you how likely a baby is to be the culprit before seeing the shapes, while likelihood tells you how likely you are to see a particular shape if that baby is the culprit. For example, Bubbles having an 80% likelihood of drawing an "s" does not mean she has an 80% probability of being guilty.
 
 ## <span class="sec-num">3.</span> Probabilistic Inference
 
-Now you finally look down at your poor page , and you see that every single shape on the page is a curvy little "s". Uh oh, Bubbles.
+Now you finally look down at your poor paper , and you see that every single shape on the paper is a curvy little "s". Uh oh, Bubbles.
 
 <figure class="notebook">
-<svg viewBox="-40 -25 880 460" role="img" aria-label="A notebook page covered in five red s-shaped scribbles">
+<svg viewBox="-40 -25 880 460" role="img" aria-label="A notebook paper covered in five red s-shaped scribbles">
   <rect x="15" y="15" width="800" height="400" rx="8" fill="#000" opacity=".07"/>
   <rect x="0" y="0" width="800" height="400" rx="8" fill="#fff" stroke="#c4c4c4"/>
   <g stroke="#dde8f3" stroke-width="2">
@@ -187,9 +187,9 @@ So you divide each top part by this total ($$0.38$$), and you get proper probabi
   <div class="pbar-legend"><span class="c-buttercup">Buttercup</span><span class="c-bubbles">Bubbles</span></div>
 </div>
 
-Interesting right. The "s" is pointing towards Bubbles, but still she is not caught yet, because Buttercup is still sitting at 37%. One small shape is simply not enough to cancel a whole life of good behaviour. This fight, between what the evidence is saying and what you already believed in your head, is the whole heart of inference.
+Interesting right. The "s" is pointing towards Bubbles, but still she is not caught yet, because Buttercup is still sitting at 37%. One “s” is enough to make Bubbles the leading suspect, but 63% still leaves substantial uncertainty. This fight, between what the evidence is saying and what you already believed in your head, is the whole heart of inference.
 
-But wait, it was never just one shape, the whole page is full of "s" shapes, let us say five of them. Remember we assumed only one baby drew all of them, and if we also assume each shape was drawn independently given that baby, then you just multiply all their likelihoods together. So the baby whose shape matches gets rewarded 5 times, and the baby whose shape does not match gets punished 5 times:
+But wait, it was never just one shape, the whole paper is full of "s" shapes, let us say five of them. Remember we assumed only one baby drew all of them, and if we also assume each shape was drawn independently given that baby, then you just multiply all their likelihoods together. So the baby whose shape matches gets rewarded 5 times, and the baby whose shape does not match gets punished 5 times:
 
 <div class="s-tiles" aria-hidden="true"><span>s</span><span>s</span><span>s</span><span>s</span><span>s</span></div>
 
@@ -202,22 +202,254 @@ But wait, it was never just one shape, the whole page is full of "s" shapes, let
 
 Now normalise again, and the verdict is very brutal:
 
-<div class="box-result">
-<div class="eq-grid eq-grid--result">
-  <span class="c-buttercup">\(p(\text{Buttercup} \mid \text{all five shapes})\)</span>
-  <span>\(\approx\)</span>
-  <span class="c-buttercup">\(0.23\%\)</span>
-  <span class="c-bubbles">\(p(\text{Bubbles} \mid \text{all five shapes})\)</span>
-  <span>\(\approx\)</span>
-  <span class="c-bubbles">\(99.77\%\)</span>
-</div>
-<div class="verdict">
-  <div><strong class="c-buttercup">0.23%</strong><span class="c-buttercup">Buttercup</span></div>
-  <div><strong class="c-bubbles">99.77%</strong><span class="c-bubbles">Bubbles</span></div>
-</div>
+<div class="box-result five-shape-derivation">
+
+  <!-- Bayes' theorem -->
+  <div class="math-step c-buttercup">
+    <span class="step-arrow" aria-hidden="true">→</span>
+    <div class="math-chain">
+      <span class="math-piece">
+        \(p(\text{Buttercup}\mid\text{“s”, “s”, “s”, “s”, “s”})\)
+      </span>
+      <span class="math-piece">
+        \(= \dfrac{
+          p(\text{“s”, “s”, “s”, “s”, “s”}\mid\text{Buttercup})
+          \,p(\text{Buttercup})
+        }{
+          p(\text{“s”, “s”, “s”, “s”, “s”})
+        }\)
+      </span>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- Conditional independence -->
+  <p>Since we assumed that the shapes are drawn independently
+  given the culprit, with the same probabilities for each drawing,</p>
+
+  <div class="math-step c-buttercup">
+    <span class="step-arrow" aria-hidden="true">→</span>
+    <div class="math-chain">
+      <span class="math-piece">
+        \(p(\text{“s”, “s”, “s”, “s”, “s”}\mid\text{Buttercup})\)
+      </span>
+      <span class="math-piece">
+        \(= p(\text{“s”}\mid\text{Buttercup})\)
+      </span>
+      <span class="math-piece">
+        \(\times p(\text{“s”}\mid\text{Buttercup})\)
+      </span>
+      <span class="math-piece">
+        \(\times p(\text{“s”}\mid\text{Buttercup})\)
+      </span>
+      <span class="math-piece">
+        \(\times p(\text{“s”}\mid\text{Buttercup})\)
+      </span>
+      <span class="math-piece">
+        \(\times p(\text{“s”}\mid\text{Buttercup})\)
+      </span>
+      <span class="math-piece">
+        \(= \big[p(\text{“s”}\mid\text{Buttercup})\big]^5\)
+      </span>
+      <span class="math-piece">\(= (0.2)^5\)</span>
+    </div>
+  </div>
+
+  <p>Similarly, for Bubbles,</p>
+
+  <div class="math-step c-bubbles">
+    <span class="step-arrow" aria-hidden="true">→</span>
+    <div class="math-chain">
+      <span class="math-piece">
+        \(p(\text{“s”, “s”, “s”, “s”, “s”}\mid\text{Bubbles})\)
+      </span>
+      <span class="math-piece">
+        \(= \big[p(\text{“s”}\mid\text{Bubbles})\big]^5\)
+      </span>
+      <span class="math-piece">\(= (0.8)^5\)</span>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- Denominator -->
+  <p>Now that bottom part is just the sum of
+  the top parts of both suspects:</p>
+
+  <div class="math-step">
+    <span class="step-arrow" aria-hidden="true">→</span>
+    <div class="math-chain">
+      <span class="math-piece">
+        \(p(\text{“s”, “s”, “s”, “s”, “s”})\)
+      </span>
+      <span class="math-piece">
+        \(=\)
+        <span class="c-buttercup">
+          \(p(\text{“s”, “s”, “s”, “s”, “s”}\mid\text{Buttercup})
+          \,p(\text{Buttercup})\)
+        </span>
+      </span>
+      <span class="math-piece">
+        \(+\)
+        <span class="c-bubbles">
+          \(p(\text{“s”, “s”, “s”, “s”, “s”}\mid\text{Bubbles})
+          \,p(\text{Bubbles})\)
+        </span>
+      </span>
+      <span class="math-piece">
+        \(=\)
+        <span class="c-buttercup">\((0.2)^5\times0.7\)</span>
+      </span>
+      <span class="math-piece">
+        \(+\)
+        <span class="c-bubbles">\((0.8)^5\times0.3\)</span>
+      </span>
+      <span class="math-piece">
+        \(=\)
+        <span class="c-buttercup">\(0.000224\)</span>
+      </span>
+      <span class="math-piece">
+        \(+\)
+        <span class="c-bubbles">\(0.098304\)</span>
+      </span>
+      <span class="math-piece">\(= \boxed{0.098528}\)</span>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- Buttercup posterior -->
+  <div class="math-step c-buttercup">
+    <span class="step-arrow" aria-hidden="true">→</span>
+    <div class="math-chain">
+      <span class="math-piece">
+        \(p(\text{Buttercup}\mid\text{“s”, “s”, “s”, “s”, “s”})\)
+      </span>
+      <span class="math-piece">
+        \(= \dfrac{
+          p(\text{“s”, “s”, “s”, “s”, “s”}\mid\text{Buttercup})
+          \,p(\text{Buttercup})
+        }{
+          p(\text{“s”, “s”, “s”, “s”, “s”})
+        }\)
+      </span>
+      <span class="math-piece">
+        \(= \dfrac{
+          (0.2)^5\times0.7
+        }{
+          (0.2)^5\times0.7+(0.8)^5\times0.3
+        }\)
+      </span>
+      <span class="math-piece">
+        \(= \dfrac{0.000224}{0.000224+0.098304}\)
+      </span>
+      <span class="math-piece">
+        \(= \dfrac{0.000224}{0.098528}\)
+      </span>
+      <span class="math-piece">\(\approx \boxed{0.23\%}\)</span>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- Bubbles posterior -->
+  <div class="math-step c-bubbles">
+    <span class="step-arrow" aria-hidden="true">→</span>
+    <div class="math-chain">
+      <span class="math-piece">
+        \(p(\text{Bubbles}\mid\text{“s”, “s”, “s”, “s”, “s”})\)
+      </span>
+      <span class="math-piece">
+        \(= \dfrac{
+          p(\text{“s”, “s”, “s”, “s”, “s”}\mid\text{Bubbles})
+          \,p(\text{Bubbles})
+        }{
+          p(\text{“s”, “s”, “s”, “s”, “s”})
+        }\)
+      </span>
+      <span class="math-piece">
+        \(= \dfrac{
+          (0.8)^5\times0.3
+        }{
+          (0.2)^5\times0.7+(0.8)^5\times0.3
+        }\)
+      </span>
+      <span class="math-piece">
+        \(= \dfrac{0.098304}{0.000224+0.098304}\)
+      </span>
+      <span class="math-piece">
+        \(= \dfrac{0.098304}{0.098528}\)
+      </span>
+      <span class="math-piece">\(\approx \boxed{99.77\%}\)</span>
+    </div>
+  </div>
+
+  <!-- Final posterior summary -->
+
+  <div class="math-step c-buttercup">
+    <span class="step-arrow" aria-hidden="true">→</span>
+    <div class="math-chain">
+      <span class="math-piece">\(p(\text{Buttercup}\mid\text{all five shapes are “s”})\)</span>
+      <span class="math-piece">\(=p(\text{Buttercup}\mid\text{“s”, “s”, “s”, “s”, “s”})\)</span>
+      <span class="math-piece">\(\approx 0.23\%\)</span>
+    </div>
+  </div>
+
+  <div class="math-step c-bubbles">
+    <span class="step-arrow" aria-hidden="true">→</span>
+    <div class="math-chain">
+      <span class="math-piece">\(p(\text{Bubbles}\mid\text{all five shapes are “s”})\)</span>
+      <span class="math-piece">\(=p(\text{Bubbles}\mid\text{“s”, “s”, “s”, “s”, “s”})\)</span>
+      <span class="math-piece">\(\approx 99.77\%\)</span>
+    </div>
+  </div>
+
+  <!-- Final verdict -->
+  <div class="verdict">
+    <div>
+      <strong class="c-buttercup">0.23%</strong>
+      <span class="c-buttercup">Buttercup</span>
+    </div>
+    <div>
+      <strong class="c-bubbles">99.77%</strong>
+      <span class="c-bubbles">Bubbles</span>
+    </div>
+  </div>
+
 </div>
 
-So the sweet innocent never-did-anything-wrong Bubbles is almost certainly the one who did it. Her good reputation saved her for only one shape, but a full page of her favourite "s" totally buried her. Case closed (well, 99.77% closed).
+<script>
+(function () {
+  var root = document.querySelector('.five-shape-derivation');
+  if (!root) return;
+  var frame;
+  function fit() {
+    root.querySelectorAll('.math-piece').forEach(function (piece) {
+      piece.style.fontSize = '';
+      var available = piece.parentElement.clientWidth;
+      var natural = piece.getBoundingClientRect().width;
+      if (available > 0 && natural > available) {
+        piece.style.fontSize = (100 * available / natural * 0.98) + '%';
+      }
+    });
+  }
+  function schedule() {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(fit);
+  }
+  window.addEventListener('resize', schedule);
+  window.addEventListener('load', function () {
+    var ready = window.MathJax && MathJax.startup && MathJax.startup.promise;
+    Promise.resolve(ready).then(function () {
+      return document.fonts ? document.fonts.ready : null;
+    }).then(schedule);
+  }, { once: true });
+})();
+</script>
+
+
+So the sweet innocent never-did-anything-wrong Bubbles is almost certainly the one who did it. After just one shape, her good reputation kept some doubt alive, but a page full of "s" shapes all but exposed her..
 
 <div class="evolution" role="img" aria-label="Buttercup versus Bubbles: 70/30 before the evidence, 37/63 after one shape, 0.23/99.77 after five shapes">
   <div class="pbar-legend pbar-legend--top"><span class="c-buttercup">Buttercup</span><span class="c-bubbles">Bubbles</span></div>
@@ -236,7 +468,7 @@ So the sweet innocent never-did-anything-wrong Bubbles is almost certainly the o
   <p class="evo-note c-buttercup">0.23%</p>
 </div>
 
-And this is the whole probabilistic inference in one short story. You take what you already believed from before (the prior), then you see how well each suspect is explaining what you are actually seeing (the likelihood), you multiply them together, normalise, and get your updated belief (the posterior). And if you give it enough evidence, it can happily catch even the least expected suspect in the room, or save the one who was looking most guilty. Picking the suspect with the highest posterior probability is called **Maximum a Posteriori (MAP) Estimation**, which in our case happens to be poor Bubbles.
+And this is the whole **probabilistic inference in one short story: you take what you already believed from before (the prior), then you see how well each suspect is explaining what you are actually seeing (the likelihood), you multiply them together, normalise, and get your updated belief (the posterior)**. And if you give it enough evidence, it can happily catch even the least expected suspect in the room, or save the one who was looking most guilty. Picking the suspect with the highest posterior probability is called **Maximum a Posteriori (MAP) Estimation**, which in our case happens to be poor Bubbles.
 
 <div class="flow" aria-label="Prior times Likelihood, normalised, gives Posterior">
   <span class="flow-box flow-prior">Prior</span>
@@ -247,9 +479,7 @@ And this is the whole probabilistic inference in one short story. You take what 
 </div>
 
 <aside class="box-aside">
-<p>(And if one day you grow up and start building quantum computers, you will meet this same idea again. The shapes will become the error syndromes and we will have to infer which logical Error (kid) caused it.)</p>
+<p>(And if one day you grow up and start building quantum computers, you will meet this same idea again. The shapes will become the error syndrome, and we will have to infer the most probable logical class of errors (the kid) given that syndrome.)</p>
 </aside>
 
 <div class="tri-dots tri-dots--end" aria-hidden="true"><span class="bg-blossom"></span><span class="bg-buttercup"></span><span class="bg-bubbles"></span></div>
-
-<p class="pdf-link">Prefer paper? <a href="{{ '/assets/prob_inference/probabilistic-inference-through-babies.pdf' | relative_url }}">Download this post as a PDF</a>.</p>
