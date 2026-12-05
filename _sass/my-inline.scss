@@ -2,6 +2,11 @@
 // Hydejack imports this after all of its own styles, so these rules win.
 // ---------------------------------------------------------------------------
 
+// Keep browser auto-darkening from changing the site's light palette.
+html {
+  color-scheme: only light;
+}
+
 // --- Sidebar portrait -------------------------------------------------------
 // The theme's sidebar markup is:  <a class="no-hover"><img class="avatar"></a>
 // so `.avatar` IS the image, not a wrapper. The link becomes the clipping

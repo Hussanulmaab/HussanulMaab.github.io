@@ -76,6 +76,7 @@ hydejack:
   # Light mode on every page. No toggle, so there is only ever one mode.
   dark_mode:
     always: false
+    dynamic: false
     icon: false
 
   post_addons: [related]
