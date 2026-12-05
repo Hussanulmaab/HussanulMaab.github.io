@@ -12,6 +12,36 @@
   var sticky = document.querySelector('#_sidebar .sidebar-sticky');
   if (!drawer || !sticky) return;
 
+  /* On phones, About links reveal the introduction rather than the opening panel. */
+  if (window.matchMedia('(max-width: 63.99em)').matches) {
+    drawer.querySelectorAll('.sidebar-nav a').forEach(function (link) {
+      var url = new URL(link.href, window.location.href);
+      if (url.origin === window.location.origin && url.pathname === '{{ '/' | relative_url }}') {
+        url.hash = '_main';
+        link.href = url.href;
+      }
+    });
+
+    {% if page.url == '/' %}
+    /* Initialize the native cover before Hydejack upgrades the drawer. */
+    if (!window.location.hash) {
+      drawer.classList.add('cover');
+      drawer.setAttribute('opened', '');
+      drawer.parentNode.insertBefore(drawer, drawer.parentNode.firstChild);
+    }
+    drawer.addEventListener('click', function (event) {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      var link = event.target.closest('.sidebar-nav a');
+      if (!link || typeof drawer.close !== 'function') return;
+      var url = new URL(link.href, window.location.href);
+      if (url.origin === window.location.origin && url.pathname === window.location.pathname) {
+        event.preventDefault();
+        drawer.close();
+      }
+    });
+    {% endif %}
+  }
+
   var hint = document.createElement('button');
   hint.type = 'button';
   hint.className = 'swipe-hint';
