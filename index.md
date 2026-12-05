@@ -16,7 +16,7 @@ Computer and Information Sciences at the Pakistan Institute of Engineering
 and Applied Sciences in Islamabad. I am to graduate from masters and Communications
 and Quantum Information Lab (CQILAB) in February 2027
 and prospectively join Quantum Computing Lab as a post Masters Research Fellow
-under professor Jeong San Kim from March 2027 to August 2027 before commencing
+under professor Jeong San Kim from March 2027 to August 2027 before hopefully commencing
 my PhD program in Fall 2027. During the 2nd year of my Computer Science
 degree I attended a Lecture on Quantum Computation by Pakistani Physicist Pervez Hoodbhoy,
 after which I decided I will be studying theoretical quantum physics. I wanted to pursue
